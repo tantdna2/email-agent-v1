@@ -1,6 +1,10 @@
-# Email Agent
+# Email Agent V1
 
 Email Agent helps an operator keep up with a recurring Gmail sender without composing every reply from scratch. A Python daily digest prepares one summary and reply draft per new message, then lets the operator request edits and approve the current draft in a private Telegram chat.
+
+[Run offline](#offline-quick-start) · [Try the Docker API](#run-the-http-demo-with-docker) · [Inspect the evaluation](#held-out-drafting-evaluation)
+
+This is the original email workflow. I later built [PayViet AI Copilot](https://github.com/tantdna2/payviet-ai-copilot) as a separate payment investigation prototype.
 
 ## Demo video (1:28)
 
@@ -128,6 +132,8 @@ Expect these three approval responses in order.
 ```
 
 The outbox response contains one reply, `Hi Maya, thanks for the slides. I received them.` Stop the container with Ctrl+C.
+
+**Troubleshooting.** If port 8000 is busy, publish `127.0.0.1:8080:8000` and change `base` to `http://127.0.0.1:8080`. If you restart the container, request a fresh draft because the old approval belongs to a different in-memory session. The standard-library demo above works without Docker.
 
 The Windows demo guide covers local Uvicorn setup and the stepped PowerShell demo. [Windows demo guide](docs/recording-demo-windows.md)
 
